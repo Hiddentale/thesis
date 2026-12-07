@@ -232,7 +232,7 @@
         which all have at least two edges of the same color. Hence, this is an example of a graph that is no-rainbow but \emph{not} no-lonely-color.
     \end{counterexample}
     \begin{proposition}
-        Replacing circuit with cycle in the definition of a no rainbow graph gives an equivalent definition. The same holds for no-lonely color graphs.\todo{ask feedback}
+        Replacing circuit with cycle in the definition of a no rainbow graph gives an equivalent definition. The same holds for no-lonely color graphs.
     \end{proposition}
     \begin{proof}
         Note that every cycle is already a circuit. So we only have to prove that circuits are the same as cycles in the above definitions.
@@ -272,7 +272,7 @@
     \end{proof}
     Hence any conjecture about no-rainbow graphs is automatically gives us another conjecture of the form \emph{every group has a Cayley graph with property P}.
     \begin{proposition}
-        Let \(G\) be a group, \(S\subseteq G\) a generating set, and let \(Cay(G, S)\) be a Minimal Cayley Graph. Then \((G,S)\) is a no-lonely-color graph.\todo{improve this, since I don't understand it well myself yet}
+        Let \(G\) be a group, \(S\subseteq G\) a generating set, and let \(Cay(G, S)\) be a minimal Cayley Graph. Then \((G,S)\) is a no-lonely-color graph.\todo{improve this, since I don't understand it well myself yet}
     \end{proposition}
     \begin{proof}
         
@@ -318,7 +318,7 @@
         \cite{Babai1995}
     \end{quote}
     
-\section{Lead in the wrong direction}
+\section{Leads in the wrong direction}
 \subsection{Abelian groups are 3-colorable}
     \begin{theorem}
         Every abelian group is solveable.
@@ -330,25 +330,43 @@
         Let \(G\) be  a solvable group. Then it's Cayley Graph has a chromatic number of at most 3.
     \end{theorem}
     \begin{proof}
-        (At the end of page 18 of 1974's Babai's paper)
+        (At the end of page 18 of 1974's Babai's paper)\todo{}
     \end{proof}
-\subsection{At most countable}
-    \begin{theorem}[Erdos and Hajnal]
-        The chromatic number of a Cayley graph is at most countably infinite.
+
+\subsection{More forbidden subgraphs}
+    \begin{definition}[Girth]
+        
+    \end{definition}
+    \begin{theorem}\cite{Spencer1983}
+        For any \(g\geq 3\), there exists a finite graph \(G\) of girth \(g\) such that \(G\) is not a subgraph of any minimal Cayley graph.
     \end{theorem}
-\subsection{No known minimal Cayley graph with chromatic number \(\leq 5\)}
+    \begin{proof}
+    \todo{}
+    \end{proof}
+
+
+\subsection{At most countable}
+    \begin{theorem}[Erdos and Hajnal \cite{}\cite{Babai1978}]
+        The chromatic number of a minimal Cayley graph is at most countably infinite.
+    \end{theorem}
+    \begin{proof}\todo{}
+    \end{proof}
+\subsection{No known minimal Cayley graph with chromatic number \(> 4\)}
+    Furthermore, not a single minimal cayley graph had been found with a chromatic number bigger than 4.\cite{davies2024}
     Nevertheless, reality can be quite different from how it looks, since a bound does not exist. Why that is, we will see in the next few sections.
 \section{Necessary tools}
     For the disproof we will construct no-lonely-color graphs with unbounded chromatic number. To this extent we will need a few more concepts.
     \subsection{Hypergraph coloring}
     \todo{add exposition}
-    \begin{definition}[Hyperedge]\todo{add definition}
+    \begin{definition}[Hyperedge]\todo{}
         
     \end{definition}
+    \missingfigure[figcolor=white]{}
     \todo{add exposition}
     \begin{definition}[Hypergraph]
         Let \(V\) be a set of vertices and \(E\subseteq\mathcal{P}(V)\) be the set of hyperedges. We call \(H = (V,E)\) a hypergraph.
     \end{definition}
+    Hence a hypergraph is just a graph where the edges are hyperedges instead of normal edges.
     \todo{add exposition}
     \begin{example}
     \leavevmode\par
@@ -386,9 +404,25 @@
 \end{tikzpicture}
 \end{center}
     \end{example}
-\section{No-lonely-color graphs of large chromatic number}
 \subsection{Tranquil hypergraphs}
+    \begin{definition}
+        
+    \end{definition}
+    \begin{definition}
+        
+    \end{definition}
+    \todo{multiple examples here? Because it is quite a stacked and complex definition}
+    \begin{example}
+        \missingfigure[figcolor=white]{}
+    \end{example}
+\section{No-lonely-color graphs of large chromatic number}
 \subsection{Tranquility of \texorpdfstring{\(C_d\)}{C\_d}}
+    \begin{theorem}{Gallai's theorem \cite{Rado1945}}
+        
+    \end{theorem}
+    \begin{lemma}
+        For each \(d\geq 2\), the hypergraph \(C_d\) is tranquil.\todo{rewrite, since this is literal copy from paper}
+    \end{lemma}
 \subsection{The construction}
 \subsection{The proof}
 \section{Minimal Cayley graphs of large chromatic number}
