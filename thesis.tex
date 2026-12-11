@@ -61,6 +61,8 @@
         \todo{Notatie invoeren zoals bvb [1,2,3] als cycles maar dan symmetrie hebt.}
     \end{definition}
     \begin{definition}[Circuit]\label{circuit}\cite{west}
+        \todo{is reference nog wel geldig?}
+        Let \(G = (V, E)\) be a graph.
         A \emph{circuit} is a closed walk that can't traverse the same edges twice.\todo{voeg hier toe dat het startpunt niet uitmaakt, dat dit equivalent is (equivalentieklassen) (dihedral symmetries are equivalent)}
     \end{definition}
     \begin{definition}[Cycle]\label{cycle}\cite{west}
@@ -370,7 +372,10 @@
     For the disproof we will construct no-lonely-color graphs with unbounded chromatic number. To this extent we will need a few more concepts.
     \subsection{Hypergraph coloring}
     \begin{definition}[Multigraph]
-        Let 
+        Let \(G = (V, E)\) such that \(V\) is the set of vertices and \(E\) is a multiset of pairs of vertices, called edges. We call this a \emph{Multigraph}.\todo{improve}
+    \end{definition}
+    \begin{definition}[Connected component]
+        
     \end{definition}
     \begin{definition}[Bridge]
         Let \(M = (V,E)\) be a multigraph. We call an edge \(e\in E\) a \emph{bridge} if removing \(e\) from the multigraph increases the number of connected components in the graph.
@@ -381,7 +386,7 @@
     \missingfigure[figcolor=white]{}
     \todo{add exposition}
     \begin{definition}[Hypergraph]
-        Let \(V\) be a set of vertices and \(E\subseteq\mathcal{P}(V)\) be the set of hyperedges. We call \(H = (V,E)\) a hypergraph.
+        Let \(V\) be a set of vertices and \(E\subseteq\mathcal{P}(V)\) be the set of hyperedges. We call \(H = (V,E)\) a \emph{hypergraph}.
     \end{definition}
     Hence a hypergraph is just a graph where the edges are hyperedges instead of normal edges.
     \todo{add exposition}
@@ -437,8 +442,11 @@
     \begin{example}
         
     \end{example}
+    \begin{definition}[Projection graph of W]
+        Let \(H = (V, E)\) be a r-uniform hypergraph, \(\lambda_H\) an internal labelling, and \(W\) a closed walk on it. The multigraph with vertices \(\{1, ...\ , r\}\) and edges defined by the walk is called the \emph{Projection graph of W} and denoted with \(P_W\).\todo{improve}
+    \end{definition}
     \begin{definition}[Tranquil hypergraph]
-        A hypergraph \(H\) is \emph{tranquil} if there exists an internal labelling
+        A r-uniform hypergraph \(H\) is \emph{tranquil} if there exists an internal labelling such that for every closed walk \(W\) on \(H\) the projection graph \(P_W\) is bridgeless.
     \end{definition}
     \begin{definition}
         
@@ -449,14 +457,59 @@
     \end{example}
 \section{No-lonely-color graphs of large chromatic number}
 \subsection{Tranquility of \texorpdfstring{\(C_d\)}{C\_d}}
-    \begin{theorem}{Gallai's theorem \cite{Rado1945}}
+    \begin{theorem}[Gallai's theorem \cite{Rado1945}]
         
     \end{theorem}
+    \begin{proof}
+        
+    \end{proof}
     \begin{lemma}
         For each \(d\geq 2\), the hypergraph \(C_d\) is tranquil.
     \end{lemma}
+    \begin{proof}
+        
+    \end{proof}
+    \begin{theorem}[Promel, Voigt reference needed]
+        For every \(d,k,g\in\mathbb{N}\) with \(d\geq 3\), there is a finite induced subhypergraph \(H_{d,k,g}\) of \(C_d\) with chromatic number \(\geq k\) and girth \(\geq g\).\todo{rewrite}
+    \end{theorem}
+    \begin{proof}
+        
+    \end{proof}
+    \begin{theorem}
+        For every \(r,k,g\in\mathbb{N}\) with \(r\geq 3\), there exists a tranquil r-uniform hypergraph \(H_{g,k,r}\) with chromatic number \(\geq k\) and girth \(\geq g\).\todo{rewrite}
+    \end{theorem}
+    \begin{proof}
+        removing vertices preserves tranquility
+    \end{proof}
 \subsection{The construction}
+    \begin{theorem}[the graph \(G_{g,k}\), reference needed from Blache Descartes]
+        Hyper-Tutte construction
+    \end{theorem}
 \subsection{The proof}
+    \begin{lemma}
+        For every \(g,k\in\mathbb{N}\), the graph \(G_{g,k}\) is no-lonely color.
+    \end{lemma}
+    \begin{proof}
+        
+    \end{proof}
+    \begin{lemma}
+        For every \(g,k\in\mathbb{N}\), the graph \(G_{g,k}\) has girth \(\geq g\).\todo{rewrite}
+    \end{lemma}
+    \begin{proof}
+        
+    \end{proof}
+    \begin{lemma}
+        For every \(g,k\in\mathbb{N}\), the chromatic number of \(G_{g,k}\) is \(\geq k\).\todo{rewrite}
+    \end{lemma}
+    \begin{proof}
+        
+    \end{proof}
+    \begin{theorem}
+        For every \(g,k\in\mathbb{N}\), there is a no-lonely color graph \(G_{g,k}\) with girth at least \(g\) and chromatic number at least \(k\).\todo{rewrite}
+    \end{theorem}
+    \begin{proof}
+        By combining the results of Lemma 7.5, 7,6 and 7.7, we acquire this result.
+    \end{proof}
 \section{Minimal Cayley graphs of large chromatic number}
 \section{Open questions}
 \section{Appendix}
