@@ -52,21 +52,27 @@
     Exposition here of what we'll do, where we'll go and what we'll achieve (in terms of learning goals)
 \section{Preliminaries}
 \subsection{Standard notation for paper}
-\todo{een cycle van een graaf is een deelgraaf van een cyclische graaf (heeft automatisch symmetrien}
-\todo{is het hele circuit gebeuren overbodig? En dan aan het einde cykels opschrijven is also circuits}
-\begin{definition}[Chromatic number]\label{chromatic}\cite{west}
+    \begin{definition}[Graph]
+        Let \(V\) be a finite set, and \(E \subseteq V \times V\). We call the pair \(G = (V, E)\) a graph.
+    \end{definition}
+    \begin{definition}[Subgraph]
+        Let \(G = (V, E)\) be a graph. A \emph{subgraph} of \(G\) is a collection \(S = (V_S, E_S)\) with \(V_S\subseteq V\) and \(E_S\subseteq E\) such that for any \(\{u, v\}\in E_S\) it holds that \(u, v\in V_S\).
+    \end{definition}
+    \begin{definition}[Isomorphism]
+        Let \(G, H\) be graphs. If there exists a bijection \(\phi:V_G\to V_H\) such that
+        \[(v_i, v_j)\in E_G \iff (\phi(v_i), \phi(v_j))\in E_H,\]
+        we have an \emph{isomorphism} between \(G\) and \(H\) denoted by \(G\cong H\).
+    \end{definition}
+    \begin{definition}[Cycle graph]
+        Let \(n\geq 3\), \(V_n = \{1, \dots, n\}\) and let 
+        \[E_n = \{(i, i+1):1\leq i\leq n-1\}\cup\{(n, 1)\}.\]
+        We call \(C_n = (V_n, E_n)\) a \emph{cycle graph}.
+    \end{definition}
+    \begin{definition}[Cycle]
+        Let \(G\) be a graph. A \emph{cycle} in \(G\) is a subgraph \(H\subseteq G\) isomorphic to some cyclic graph \(C_n\). We denote a cycle as \([v_1,v_2,v_5]\), for example. \todo{rewrite}
+    \end{definition}
+    \begin{definition}[Chromatic number]\label{chromatic}\cite{west}
         The smallest number of colors required to color the vertices of any graph \(G\), so that any adjacent vertices are never the same color, is called the chromatic number of  \(G\). Denoted as \(\chi(G)\).
-    \end{definition}
-    \begin{definition}[Closed walk]
-        \todo{Notatie invoeren zoals bvb [1,2,3] als cycles maar dan symmetrie hebt.}
-    \end{definition}
-    \begin{definition}[Circuit]\label{circuit}\cite{west}
-        \todo{is reference nog wel geldig?}
-        Let \(G = (V, E)\) be a graph.
-        A \emph{circuit} is a closed walk that can't traverse the same edges twice.\todo{voeg hier toe dat het startpunt niet uitmaakt, dat dit equivalent is (equivalentieklassen) (dihedral symmetries are equivalent)}
-    \end{definition}
-    \begin{definition}[Cycle]\label{cycle}\cite{west}
-        A \emph{cycle} is a circuit that can't traverse the same vertices twice.
     \end{definition}
     \begin{definition}[Generating set]
         Let \(G\) be a group and \(S\subseteq G\). If \(G\) can be constructed by group operations between elements of \(S\), then \(S\) is called a generating set of \(G\).
@@ -145,22 +151,21 @@
     \end{quote}
     This seems to have been the main drive for Babai to investigate these graph-theoretic concepts on Cayley graphs. In particular, he wondered if there was a link between constricting the way you can color edges of a graph, and the way you can color the vertices of a graph. In a sense he wanted to know if there is a way to bound the Chromatic number of a Cayley graph, by constricting the coloring of edges on that same graph. This motivated these first set of definitions.\todo{add more exposition here} 
     \begin{definition}[Rainbow \cite{Hoffman2019}]
-        Let \(G\) be an edge-colored graph, and let \(C\subseteq G\) be a circuit. If no edge color appears twice in this circuit, we call the circuit a \emph{Rainbow}.
+        Let \(G\) be an edge-colored graph, and let \(C\subseteq G\) be a cycle. If no edge color appears twice in this cycle, we call the cycle a \emph{Rainbow}.
     \end{definition}
-    \begin{definition}[Rainbow-circuit-forbidden, adapted from \cite{Hoffman2019}]
-        Let \(G\) be an edge-colored graph. If \(G\) contains no rainbow circuit with respect to the edge coloring, we call \(G\) \emph{rainbow-circuit-forbidden}.
+    \begin{definition}[Rainbow-cycle-forbidden, adapted from \cite{Hoffman2019}]
+        Let \(G\) be an edge-colored graph. If \(G\) contains no rainbow cycle with respect to the edge coloring, we call \(G\) \emph{rainbow-cycle-forbidden}.
     \end{definition}
-    \todo{in de definitie de naam emph gebruiken overal consistent}
     \begin{definition}[No-rainbow graph]\label{no-pied}
         Let \(G\) be a graph. If there exists an edge-coloring for \(G\) such that 
         \begin{itemize}
             \item every vertex can only have at most two edges of the same color,
-            \item every circuit is rainbow-circuit-forbidden,
+            \item every cycle is rainbow-cycle-forbidden,
         \end{itemize}
         then we call \(G\) a \emph{no-rainbow graph}.
     \end{definition}
     \todo{maak uitleg over hoe je op deze naam bent gekomen en welke afwegingen je hebt moeten gemaakt.}
-    Observe that only \emph{one} edge-coloring has to exist for this definition to be satisfied. Furthermore, each circuit can have thousands of different colors, the only requirement is that \emph{one} of those colors appears twice.
+    Observe that only \emph{one} edge-coloring has to exist for this definition to be satisfied. Furthermore, each cycle can have thousands of different colors, the only requirement is that \emph{one} of those colors appears twice.
     \begin{example}\label{no-rainbow-example}
         \leavevmode\par
         \begin{center}
@@ -172,15 +177,15 @@
                     \draw[edge, color=\c] (v\i) -- (v\j);
             \end{tikzpicture}
         \end{center}
-        Note that, every vertex has 2 edges of the color blue, and each circuit has 3 edges of the color blue.
+        Note that, every vertex has 2 edges of the color blue, and each cycle has 3 edges of the color blue.
     \end{example}
     \begin{counterexample}\todo{}
     \end{counterexample}
     \begin{definition}[lonely color]
-        A color is said to be lonely in a circuit \(C\) if only one edge of that circuit has that color. 
+        A color is said to be lonely in a cycle \(C\) if only one edge of that cycle has that color. 
     \end{definition}
     \begin{definition}[No-lonely-color graph]\label{def:lonely}\todo{ask feedback}
-        Let \(c\) be an edge coloring for a graph \(G\). We call \(c\) no-lonely-color if for every circuit \(C\subseteq G\) it holds that
+        Let \(c\) be an edge coloring for a graph \(G\). We call \(c\) no-lonely-color if for every cycle \(C\subseteq G\) it holds that
         \begin{itemize}
             \item every vertex can only have at most two edges of the same color,
             \item no color is lonely.
@@ -188,14 +193,21 @@
         A graph is \emph{no-lonely-color} if there exists an edge coloring that is no-lonely-color. 
     \end{definition}
     \begin{proposition}
+        Replacing cycle with circuit in the definition of a no rainbow graph gives an equivalent definition. The same holds for no-lonely color graphs.\todo{deze voor de examples doen}
+    \end{proposition}
+    \begin{proof}
+        Note that every cycle is already a circuit. So we only have to prove that circuits are the same as cycles in the above definitions.
+        Let \(G\) be a graph in which every cycle is \emph{no-rainbow}, and let \(c\) be a circuit that is \emph{rainbow}. Since cycles are subsets of circuits, our circuit must consist of a combination of any of these \emph{no-rainbow} cycles, or itself is one of these cycles. For both of these options we get a contradiction, since our circuit, which consists of multiple cycles, has repeated colors, which \emph{rainbow}-ness disallows.\todo{make rigorous}
+    \end{proof}
+    \begin{proposition}
         Every no-lonely-color graph is a no-rainbow graph.
     \end{proposition}
     \begin{proof}
-        If no circuit exists with a color appearing once, then every circuit contains at least two edges of the same color.
+        If no cycle exists with a color appearing once, then every cycle contains at least two edges of the same color.
     \end{proof}
     Hence the example given for a no-rainbow graph (\ref{no-rainbow-example}) is also a valid no-lonely-color graph. The converse is not true, as we demonstrate in the following counterexample.
     \begin{counterexample}
-        We first demonstrate that the graph \(K_4\) is not a no-lonely-color graph, we do this by showing that no coloring exists for which the criteria work. Then we show that a valid edge-coloring does exist for the same graph to be classified as no-rainbow.\todo{stel dat edge 1-2 blauw is, zonder verlies va algemeenheid, i het circuit 1-2-3 moeten 2-3 en 1-3 ook blauw zijn, dus alle driehoeken zijn blauw. zeker weten explicitie referneit naar het plaatje}
+        We first demonstrate that the graph \(K_4\) is not a no-lonely-color graph, we do this by showing that no coloring exists for which the criteria work. Then we show that a valid edge-coloring does exist for the same graph to be classified as no-rainbow.\todo{stel dat edge 1-2 blauw is, zonder verlies va algemeenheid, i het cycle 1-2-3 moeten 2-3 en 1-3 ook blauw zijn, dus alle driehoeken zijn blauw. zeker weten explicitie referneit naar het plaatje}
         \leavevmode\par
         \begin{center}
             \begin{tikzpicture}[
@@ -217,7 +229,7 @@
                 \path (2) edge[blue]   (3);
             \end{tikzpicture}
         \end{center}
-        Note that, no circuit existing with a color appearing once, means that all 3-length circuits, which are triangles, are monochromatic. Hence for the complete graph on 4 vertices, \(K_4\), we can only color it monochromatically. Which is not a valid no-lonely-color graph since each vertex has 3 edges of the same color connected to it.
+        Note that, no cycle existing with a color appearing once, means that all 3-length cycles, which are triangles, are monochromatic. Hence for the complete graph on 4 vertices, \(K_4\), we can only color it monochromatically. Which is not a valid no-lonely-color graph since each vertex has 3 edges of the same color connected to it.
 
         \leavevmode\par
         \begin{center}
@@ -241,17 +253,10 @@
             \end{tikzpicture}
         \end{center}
         \todo{consider the graph above (gebruik figure-environment met plaatje die nummering heeft), beter herschrijven, voor dit voorbeeld }
-        However, each triangle in this specific coloring satisfies both requirements for a circuit in a no-rainbow graph. Furthermore, there are, excluding symmetries, three length 4 circuits on this graph:
+        However, each triangle in this specific coloring satisfies both requirements for a cycle in a no-rainbow graph. Furthermore, there are, excluding symmetries, three length 4 cycles on this graph:\todo{klopt dit nog?}
         \[12341,\ \ 12431,\ \ 13241,\]
         which all have at least two edges of the same color. Hence, this is an example of a graph that is no-rainbow but \emph{not} no-lonely-color.
     \end{counterexample}
-    \begin{proposition}
-        Replacing circuit with cycle in the definition of a no rainbow graph gives an equivalent definition. The same holds for no-lonely color graphs.\todo{deze voor de examples doen}
-    \end{proposition}
-    \begin{proof}
-        Note that every cycle is already a circuit. So we only have to prove that circuits are the same as cycles in the above definitions.
-        Let \(G\) be a graph in which every cycle is \emph{no-rainbow}, and let \(c\) be a circuit that is \emph{rainbow}. Since cycles are subsets of circuits, our circuit must consist of a combination of any of these \emph{no-rainbow} cycles, or itself is one of these cycles. For both of these options we get a contradiction, since our circuit, which consists of multiple cycles, has repeated colors, which \emph{rainbow}-ness disallows.\todo{make rigorous}
-    \end{proof}
     \begin{definition}[Quasi-irreducible generating set]\label{quasi}
         Let \(G\) be a group, and let \(S\subseteq G\) be a generating set. We call \(S\) \emph{quasi-irreducible} if \(S\) can be well-ordered such that no element of \(S\) is contained in the group generated by the previous elements.
     \end{definition}
@@ -271,7 +276,7 @@
         which both also fail the criteria.
         Hence \(S\) is not a quasi-irreducible generating set of \(\mathbb{Z}\).
     \end{counterexample}
-    Note that No-pied-circuit graphs arise from Quasi-irreducible generating sets.
+    Note that no-rainbow-cycle graphs arise from Quasi-irreducible generating sets.
     \begin{proposition}
         Let \(G\) be a group and let \(S\subseteq G\) be a Quasi-irreducible generating set. Then \(Cay(G,S)\) is a No-rainbow graph.
     \end{proposition}
